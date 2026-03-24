@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Kalkulator transportu ✈️</title>
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 400px;
+    margin: 50px auto;
+    background: #1c1c1c;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    padding: 12px 25px;
+    background: #00ffcc;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #00ccaa;
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Kalkulator ✈️ Chiny → Polska</h1>
+
+<h3>Waga (kg)</h3>
+<input id="waga" type="number">
+
+<h3>Wymiary (cm)</h3>
+<input id="dl" placeholder="długość">
+<input id="sz" placeholder="szerokość">
+<input id="wys" placeholder="wysokość">
+
+<h3>Cena za kg (USD)</h3>
+<input id="cena" value="6">
+
+<h3>Kurs USD → PLN</h3>
+<input id="kurs" value="4">
+
+<button onclick="licz()">Oblicz</button>
+
+<div class="result" id="wynik"></div>
+</div>
+
+<script>
+function licz() {
+    let waga = parseFloat(document.getElementById("waga").value);
+    let dl = parseFloat(document.getElementById("dl").value);
+    let sz = parseFloat(document.getElementById("sz").value);
+    let wys = parseFloat(document.getElementById("wys").value);
+    let cena = parseFloat(document.getElementById("cena").value);
+    let kurs = parseFloat(document.getElementById("kurs").value);
+
+    let objetosciowa = (dl * sz * wys) / 6000;
+    let platna = Math.max(waga, objetosciowa);
+
+    let kosztUSD = platna * cena * 1.3;
+    let kosztPLN = kosztUSD * kurs;
+
+    document.getElementById("wynik").innerHTML =
+        "Waga płatna: " + platna.toFixed(2) + " kg<br>" +
+        "Koszt: " + kosztPLN.toFixed(2) + " PLN";
+}
+</script>
+
+</body>
+</html>
